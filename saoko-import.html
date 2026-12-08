@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>SAOKO IMPORT | Moda Infantil Importada 0 a 12 Años — Venezuela</title>
+  <meta name="description" content="Importadores directos de ropa infantil de 0 a 12 años en Venezuela. Entrega inmediata en C.C. Fin de Siglo y C.C. El Remanso, y envíos nacionales." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            saoko: {
+              dark: '#090D16',
+              slate: '#111827',
+              navy: '#12284B',
+              navyLight: '#1E3F73',
+              gold: '#D4AF37',
+              goldLight: '#F3D778',
+              teal: '#38B2AC',
+              tealBright: '#4FD1C5'
+            }
+          },
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js & GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --gold: #d4af37;
+      --teal: #38b2ac;
+      --navy: #12284b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-dark);
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Liquid Glass Surfaces */
+    .liquid-glass {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.085) 0%,
+        rgba(18, 40, 75, 0.28) 50%,
+        rgba(255, 255, 255, 0.03) 100%
+      );
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        inset 0 -1px 1px rgba(56, 178, 172, 0.15);
+    }
+
+    .liquid-glass-card {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.07) 0%,
+        rgba(15, 23, 42, 0.55) 100%
+      );
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .liquid-glass-card:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.5),
+        0 0 24px rgba(212, 175, 55, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    /* Interactive Option Pills */
+    .option-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      min-height: 48px;
+      cursor: pointer;
+    }
+
+    .option-pill:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+
+    .option-pill.active {
+      background: linear-gradient(
+        135deg,
+        rgba(212, 175, 55, 0.22) 0%,
+        rgba(56, 178, 172, 0.16) 100%
+      );
+      border-color: #d4af37;
+      box-shadow:
+        0 0 20px rgba(212, 175, 55, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    /* Ambient Liquid Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(30px, -40px, 0) scale(1.12); }
+    }
+
+    /* 3D Canvas Layer */
+    #webgl-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Gold Shimmer Text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #f3d778 0%, #d4af37 50%, #b88d1e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-teal-gradient {
+      background: linear-gradient(135deg, #81e6d9 0%, #38b2ac 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3f73;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4af37;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-saoko-gold selection:text-saoko-dark">
+
+  <!-- Ambient Liquid Glow Orbs -->
+  <div class="ambient-orb w-80 h-80 bg-saoko-navyLight top-[-5%] left-[-10%]"></div>
+  <div class="ambient-orb w-96 h-96 bg-saoko-teal/30 bottom-[10%] right-[-10%]" style="animation-delay: -5s;"></div>
+  <div class="ambient-orb w-72 h-72 bg-saoko-gold/25 top-[45%] left-[35%]" style="animation-delay: -9s;"></div>
+
+  <!-- Three.js 3D Background Canvas -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- Sticky Liquid Glass Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 px-4 py-3">
+    <nav class="max-w-6xl mx-auto liquid-glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between">
+      <!-- Brand Identity SVG -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-saoko-navy to-saoko-dark border border-saoko-gold/50 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="26" stroke="#D4AF37" stroke-width="2.5" stroke-dasharray="10 4" />
+            <ellipse cx="32" cy="32" rx="28" ry="12" transform="rotate(-24 32 32)" stroke="#38B2AC" stroke-width="2.2" />
+            <path d="M36 20C30 18 23 21 23 26C23 31 39 31 39 37C39 42 32 45 25 43" stroke="#F3D778" stroke-width="4" stroke-linecap="round" />
+            <path d="M40 36L52 33L47 43H37L40 36Z" fill="#D4AF37" />
+          </svg>
+        </div>
+        <div class="leading-none">
+          <span class="font-display font-black tracking-wider text-lg sm:text-xl text-white block">
+            SAOK<span class="text-saoko-tealBright">O</span>
+          </span>
+          <span class="font-display text-[10px] tracking-[0.28em] text-saoko-gold font-semibold uppercase block mt-0.5">
+            IMPORT
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-200">
+        <a href="#promociones" class="hover:text-saoko-gold transition-colors">Promociones</a>
+        <a href="#catalogo" class="hover:text-saoko-gold transition-colors">Surtido 0–12 Años</a>
+        <a href="#entregas" class="hover:text-saoko-gold transition-colors">Entregas y Envíos</a>
+        <a href="#generador" class="hover:text-saoko-gold transition-colors">Generador de Pedido</a>
+      </div>
+
+      <!-- CTA Button -->
+      <a href="#generador" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-saoko-gold to-amber-500 text-saoko-dark font-display font-bold text-xs sm:text-sm shadow-lg shadow-saoko-gold/20 hover:brightness-110 active:scale-95 transition-all">
+        <span>Armar Pedido</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </a>
+    </nav>
+  </header>
+
+  <!-- Main Content Layer -->
+  <main class="relative z-10">
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="min-h-screen flex items-center pt-28 pb-16 px-4">
+      <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6 hero-reveal">
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full liquid-glass text-xs sm:text-sm font-medium text-saoko-tealBright border border-saoko-teal/30">
+            <span class="w-2 h-2 rounded-full bg-saoko-tealBright animate-ping"></span>
+            <span>Importación Directa • Entrega Inmediata en Venezuela</span>
+          </div>
+
+          <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-white">
+            Moda Infantil Importada de <span class="text-gold-gradient">0 a 12 Años</span> al Mejor Precio
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Surte tu negocio o viste a los más pequeños con conjuntos importados de calidad premium. Disponibilidad inmediata en <strong class="text-white">C.C. Fin de Siglo</strong>, <strong class="text-white">C.C. El Remanso</strong> y envíos seguros a toda <strong class="text-saoko-tealBright">Venezuela</strong>.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="#generador" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-saoko-gold via-amber-400 to-saoko-gold text-saoko-dark font-display font-extrabold text-sm sm:text-base shadow-xl shadow-saoko-gold/25 hover:scale-[1.02] active:scale-95 transition-all">
+              <span>Crear Pedido por WhatsApp</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#promociones" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl liquid-glass text-white font-display font-bold text-sm sm:text-base hover:border-saoko-gold/50 transition-all">
+              <span>Ver Combos Mayoristas</span>
+            </a>
+          </div>
+
+          <!-- Trust Metrics -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4">
+            <div class="liquid-glass-card rounded-2xl p-3.5 sm:p-4">
+              <div class="font-display font-black text-xl sm:text-2xl text-gold-gradient">0–12</div>
+              <div class="text-xs text-slate-300 mt-0.5">Años Niño y Niña</div>
+            </div>
+            <div class="liquid-glass-card rounded-2xl p-3.5 sm:p-4">
+              <div class="font-display font-black text-xl sm:text-2xl text-teal-gradient">$5.50</div>
+              <div class="text-xs text-slate-300 mt-0.5">Desde por conjunto</div>
+            </div>
+            <div class="liquid-glass-card rounded-2xl p-3.5 sm:p-4">
+              <div class="font-display font-black text-xl sm:text-2xl text-white">100%</div>
+              <div class="text-xs text-slate-300 mt-0.5">Entrega Inmediata</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Showcase Card -->
+        <div class="lg:col-span-5 hero-reveal">
+          <div class="liquid-glass rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+            <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-saoko-gold/20 blur-2xl"></div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-xs font-display font-bold uppercase tracking-widest text-saoko-gold">Tarifas Directas</span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-saoko-teal/20 text-saoko-tealBright border border-saoko-teal/30">Stock Disponible</span>
+            </div>
+
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
+                <div>
+                  <div class="font-display font-bold text-white text-base">Combo 3 Conjuntos</div>
+                  <div class="text-xs text-slate-300">Sale a $6.67 c/u</div>
+                </div>
+                <div class="font-display font-black text-2xl text-saoko-gold">$20</div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-gradient-to-r from-saoko-gold/20 to-saoko-teal/15 border border-saoko-gold/50 flex items-center justify-between relative">
+                <div>
+                  <span class="text-[10px] font-display font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-saoko-gold text-saoko-dark">Más Pedido</span>
+                  <div class="font-display font-bold text-white text-base mt-1">Combo 10 Conjuntos</div>
+                  <div class="text-xs text-slate-200">Sale a $6.00 c/u</div>
+                </div>
+                <div class="font-display font-black text-2xl text-white">$60</div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
+                <div>
+                  <div class="font-display font-bold text-white text-base">Combo 20 Conjuntos</div>
+                  <div class="text-xs text-saoko-tealBright font-medium">¡Mejor margen! Sale a $5.50 c/u</div>
+                </div>
+                <div class="font-display font-black text-2xl text-saoko-gold">$110</div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+              <span>Aceptamos:</span>
+              <div class="flex items-center gap-2 font-semibold text-white">
+                <span class="px-2.5 py-1 rounded-lg bg-white/10">Pago Móvil</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/10">Cash ($)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/10">Binance</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMOCIONES SECTION -->
+    <section id="promociones" class="py-20 px-4 scroll-section">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-display font-bold uppercase tracking-[0.25em] text-saoko-tealBright">Precios de Importador</span>
+          <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-2">
+            Elige tu Pack y Multiplica tus Ganancias
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base mt-3">
+            Selecciona cualquiera de nuestras promociones para cargarla directamente en el generador de pedidos.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Pack 3 x $20 -->
+          <div class="liquid-glass-card rounded-3xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-slate-200">Pack Inicial</span>
+                <span class="text-xs font-semibold text-saoko-gold">$6.67 / conjunto</span>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-white mt-5">3 Conjuntos</h3>
+              <div class="mt-2 flex items-baseline gap-1">
+                <span class="font-display font-black text-4xl text-gold-gradient">$20</span>
+                <span class="text-sm text-slate-400">USD</span>
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                <li class="flex items-center gap-2.5">
+                  <span class="text-saoko-tealBright">✓</span> Surtido Niño, Niña o Mixto
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-saoko-tealBright">✓</span> Tallas disponibles de 0 a 12 años
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-saoko-tealBright">✓</span> Entrega inmediata o envío nacional
+                </li>
+              </ul>
+            </div>
+            <button onclick="selectPromoAndScroll('3x20')" class="mt-8 w-full py-3.5 rounded-xl option-pill font-display font-bold text-sm text-white hover:text-saoko-gold">
+              Seleccionar 3 por $20
+            </button>
+          </div>
+
+          <!-- Pack 10 x $60 -->
+          <div class="liquid-glass rounded-3xl p-7 border-2 border-saoko-gold/70 flex flex-col justify-between relative shadow-2xl shadow-saoko-gold/10">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-saoko-gold to-amber-400 text-saoko-dark font-display font-extrabold text-xs uppercase tracking-wider">
+              Más Vendido
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-saoko-gold/20 text-saoko-gold">Pack Emprendedor</span>
+                <span class="text-xs font-semibold text-saoko-tealBright">$6.00 / conjunto</span>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-white mt-5">10 Conjuntos</h3>
+              <div class="mt-2 flex items-baseline gap-1">
+                <span class="font-display font-black text-4xl text-white">$60</span>
+                <span class="text-sm text-slate-300">USD</span>
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-slate-200">
+                <li class="flex items-center gap-2.5">
+                  <span class="text-saoko-gold">✓</span> Ideal para iniciar tu tienda infantil
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-saoko-gold">✓</span> Combina tallas de 0 a 12 años
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-saoko-gold">✓</span> Modelos importados de alta rotación
+                </li>
+              </ul>
+            </div>
+            <button onclick="selectPromoAndScroll('10x60')" class="mt-8 w-full py-3.5 rounded-xl bg-gradient-to-r from-saoko-gold to-amber-500 text-saoko-dark font-display font-extrabold text-sm shadow-lg hover:brightness-110 active:scale-95 transition-all">
+              Seleccionar 10 por $60
+            </button>
+          </div>
+
+          <!-- Pack 20 x $110 -->
+          <div class="liquid-glass-card rounded-3xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-saoko-teal/20 text-saoko-tealBright">Pack Mayorista</span>
+                <span class="text-xs font-semibold text-saoko-tealBright">$5.50 / conjunto</span>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-white mt-5">20 Conjuntos</h3>
+              <div class="mt-2 flex items-baseline gap-1">
+                <span class="font-display font-black text-4xl text-teal-gradient">$110</span>
+                <span class="text-sm text-slate-400">USD</span>
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                <li class="flex items-center gap-2.5">
+                  <span class="text-saoko-tealBright">✓</span> Máxima rentabilidad por prenda
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-saoko-tealBright">✓</span> Surtido completo Niño / Niña / Mixto
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-saoko-tealBright">✓</span> Prioridad en despacho nacional
+                </li>
+              </ul>
+            </div>
+            <button onclick="selectPromoAndScroll('20x110')" class="mt-8 w-full py-3.5 rounded-xl option-pill font-display font-bold text-sm text-white hover:text-saoko-tealBright">
+              Seleccionar 20 por $110
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOGO & ENTREGAS INFO -->
+    <section id="catalogo" class="py-16 px-4 scroll-section">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
+        <!-- Surtido -->
+        <div class="liquid-glass-card rounded-3xl p-7 sm:p-8">
+          <div class="w-12 h-12 rounded-2xl bg-saoko-gold/15 border border-saoko-gold/40 flex items-center justify-center text-saoko-gold mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <h3 class="font-display font-extrabold text-2xl text-white">Ropa Importada 0 a 12 Años</h3>
+          <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+            Trabajamos con mercancía importada seleccionada, telas frescas, acabados modernos y tallaje completo desde bebés recién nacidos hasta preadolescentes de 12 años. Puedes pedir tu lote exclusivamente de <strong class="text-white">niño</strong>, de <strong class="text-white">niña</strong> o <strong class="text-saoko-gold">mixto</strong>.
+          </p>
+        </div>
+
+        <!-- Entregas -->
+        <div id="entregas" class="liquid-glass-card rounded-3xl p-7 sm:p-8">
+          <div class="w-12 h-12 rounded-2xl bg-saoko-teal/15 border border-saoko-teal/40 flex items-center justify-center text-saoko-tealBright mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-extrabold text-2xl text-white">Entregas Personales y Envíos</h3>
+          <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+            Contamos con disponibilidad inmediata para entregas personales en <strong class="text-white">C.C. Fin de Siglo</strong> y <strong class="text-white">C.C. El Remanso</strong> (San Diego, Carabobo), además de envíos asegurados a nivel nacional por <strong class="text-saoko-tealBright">MRW, Zoom y Tealca</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GENERADOR DE PEDIDOS WHATSAPP -->
+    <section id="generador" class="py-20 px-4 scroll-section">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-display font-bold uppercase tracking-[0.25em] text-saoko-gold">Pedido Rápido en Línea</span>
+          <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-2">
+            Generador de Pedidos SAOKO IMPORT
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base mt-3">
+            Personaliza tu compra paso a paso. El sistema armará tu orden completa y abrirá un enlace directo a nuestro WhatsApp.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- LEFT COLUMN: CONFIGURATOR STEPS -->
+          <div class="lg:col-span-7 space-y-6">
+
+            <!-- PASO 1: PROMOCION -->
+            <div class="liquid-glass-card rounded-3xl p-6 sm:p-7">
+              <div class="flex items-center gap-3 mb-5">
+                <span class="w-8 h-8 rounded-xl bg-saoko-gold text-saoko-dark font-display font-black text-sm flex items-center justify-center">1</span>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-white">Elige tu Promoción</h3>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-3" id="promo-options">
+                <button type="button" data-promo="3x20" class="option-pill rounded-2xl p-4 text-left">
+                  <div class="font-display font-extrabold text-white text-base">3 por $20</div>
+                  <div class="text-xs text-saoko-gold font-semibold mt-1">$6.67 c/conjunto</div>
+                </button>
+
+                <button type="button" data-promo="10x60" class="option-pill active rounded-2xl p-4 text-left">
+                  <div class="font-display font-extrabold text-white text-base">10 por $60</div>
+                  <div class="text-xs text-saoko-tealBright font-semibold mt-1">$6.00 c/conjunto</div>
+                </button>
+
+                <button type="button" data-promo="20x110" class="option-pill rounded-2xl p-4 text-left">
+                  <div class="font-display font-extrabold text-white text-base">20 por $110</div>
+                  <div class="text-xs text-saoko-gold font-semibold mt-1">$5.50 c/conjunto</div>
+                </button>
+              </div>
+
+              <!-- Pack Multiplier -->
+              <div class="mt-5 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <div class="text-sm font-semibold text-white">Cantidad de Combos / Packs</div>
+                  <div class="text-xs text-slate-400">Multiplica la promoción elegida</div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="qty-minus" class="w-11 h-11 rounded-xl option-pill font-display font-bold text-lg text-white flex items-center justify-center">−</button>
+                  <span id="qty-display" class="font-display font-black text-xl text-white w-8 text-center">1</span>
+                  <button type="button" id="qty-plus" class="w-11 h-11 rounded-xl option-pill font-display font-bold text-lg text-white flex items-center justify-center">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PASO 2: TIPO DE ROPA Y TALLAS -->
+            <div class="liquid-glass-card rounded-3xl p-6 sm:p-7">
+              <div class="flex items-center gap-3 mb-5">
+                <span class="w-8 h-8 rounded-xl bg-saoko-gold text-saoko-dark font-display font-black text-sm flex items-center justify-center">2</span>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-white">Surtido y Tallas (0 a 12 Años)</h3>
+              </div>
+
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">¿Qué tipo de ropa deseas?</label>
+              <div class="grid grid-cols-3 gap-3" id="gender-options">
+                <button type="button" data-gender="Ropa de Niño" class="option-pill rounded-2xl p-3.5 text-center font-display font-bold text-sm text-white">
+                  👦 Niño
+                </button>
+                <button type="button" data-gender="Ropa de Niña" class="option-pill rounded-2xl p-3.5 text-center font-display font-bold text-sm text-white">
+                  👧 Niña
+                </button>
+                <button type="button" data-gender="Mixta (Niño y Niña)" class="option-pill active rounded-2xl p-3.5 text-center font-display font-bold text-sm text-white">
+                  ✨ Mixta
+                </button>
+              </div>
+
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mt-5 mb-2.5">Rango de Edades / Tallas</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="age-options">
+                <button type="button" data-age="Surtido 0 a 12 años" class="option-pill active rounded-xl px-3 py-2.5 text-xs font-bold text-white">
+                  0 a 12 años (Todo)
+                </button>
+                <button type="button" data-age="Bebés (0 a 24 meses)" class="option-pill rounded-xl px-3 py-2.5 text-xs font-bold text-white">
+                  0 a 24 meses
+                </button>
+                <button type="button" data-age="Niños (2 a 6 años)" class="option-pill rounded-xl px-3 py-2.5 text-xs font-bold text-white">
+                  2 a 6 años
+                </button>
+                <button type="button" data-age="Juvenil (7 a 12 años)" class="option-pill rounded-xl px-3 py-2.5 text-xs font-bold text-white">
+                  7 a 12 años
+                </button>
+              </div>
+            </div>
+
+            <!-- PASO 3: MODALIDAD DE ENTREGA -->
+            <div class="liquid-glass-card rounded-3xl p-6 sm:p-7">
+              <div class="flex items-center gap-3 mb-5">
+                <span class="w-8 h-8 rounded-xl bg-saoko-gold text-saoko-dark font-display font-black text-sm flex items-center justify-center">3</span>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-white">Modalidad de Entrega</h3>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-3" id="delivery-options">
+                <button type="button" data-delivery="Entrega en C.C. Fin de Siglo" class="option-pill active rounded-2xl p-4 text-left">
+                  <div class="font-display font-bold text-sm text-white">📍 C.C. Fin de Siglo</div>
+                  <div class="text-xs text-slate-300 mt-1">Entrega inmediata</div>
+                </button>
+
+                <button type="button" data-delivery="Entrega en C.C. El Remanso" class="option-pill rounded-2xl p-4 text-left">
+                  <div class="font-display font-bold text-sm text-white">📍 C.C. El Remanso</div>
+                  <div class="text-xs text-slate-300 mt-1">Entrega inmediata</div>
+                </button>
+
+                <button type="button" data-delivery="Envío Nacional (Venezuela)" class="option-pill rounded-2xl p-4 text-left">
+                  <div class="font-display font-bold text-sm text-white">🚚 Envío Nacional</div>
+                  <div class="text-xs text-saoko-tealBright mt-1">A toda Venezuela</div>
+                </button>
+              </div>
+
+              <!-- Conditional National Shipping Input -->
+              <div id="shipping-details-box" class="hidden mt-4 pt-4 border-t border-white/10">
+                <label for="shipping-city" class="block text-xs font-semibold text-saoko-tealBright mb-2">
+                  Indica tu Estado, Ciudad y Agencia (MRW, Zoom, Tealca):
+                </label>
+                <input
+                  type="text"
+                  id="shipping-city"
+                  placeholder="Ej: Caracas, Chacao - Agencia MRW"
+                  class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-saoko-gold"
+                />
+              </div>
+            </div>
+
+            <!-- PASO 4: MODALIDAD DE PAGO -->
+            <div class="liquid-glass-card rounded-3xl p-6 sm:p-7">
+              <div class="flex items-center gap-3 mb-5">
+                <span class="w-8 h-8 rounded-xl bg-saoko-gold text-saoko-dark font-display font-black text-sm flex items-center justify-center">4</span>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-white">Modalidad de Pago</h3>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-3" id="payment-options">
+                <button type="button" data-payment="Pago Móvil" class="option-pill active rounded-2xl p-4 text-left">
+                  <div class="font-display font-bold text-sm text-white">📲 Pago Móvil</div>
+                  <div class="text-xs text-slate-300 mt-1">Bolívares al cambio</div>
+                </button>
+
+                <button type="button" data-payment="Divisas en Efectivo (Cash)" class="option-pill rounded-2xl p-4 text-left">
+                  <div class="font-display font-bold text-sm text-white">💵 Divisas Cash</div>
+                  <div class="text-xs text-slate-300 mt-1">Efectivo en entrega</div>
+                </button>
+
+                <button type="button" data-payment="Binance (USDT)" class="option-pill rounded-2xl p-4 text-left">
+                  <div class="font-display font-bold text-sm text-white">🟡 Binance</div>
+                  <div class="text-xs text-slate-300 mt-1">Transferencia USDT</div>
+                </button>
+              </div>
+
+              <!-- Optional Customer Name -->
+              <div class="mt-5 pt-5 border-t border-white/10">
+                <label for="customer-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                  Tu Nombre (Opcional)
+                </label>
+                <input
+                  type="text"
+                  id="customer-name"
+                  placeholder="Escribe tu nombre para personalizar el pedido"
+                  class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-saoko-gold"
+                />
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN: LIVE TICKET & WHATSAPP ACTION -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class="liquid-glass rounded-3xl p-6 sm:p-8 border border-saoko-gold/40">
+              <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                <div>
+                  <span class="text-[11px] font-display font-bold uppercase tracking-widest text-saoko-gold">Orden Lista para Enviar</span>
+                  <h3 class="font-display font-extrabold text-xl text-white mt-0.5">Resumen de tu Pedido</h3>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Dynamic Totals -->
+              <div class="grid grid-cols-2 gap-3 my-5">
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                  <div class="text-xs text-slate-400">Total Conjuntos</div>
+                  <div id="summary-pieces" class="font-display font-black text-2xl text-white mt-0.5">10 uds</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-saoko-gold/15 border border-saoko-gold/40">
+                  <div class="text-xs text-saoko-gold">Total a Pagar</div>
+                  <div id="summary-total" class="font-display font-black text-2xl text-white mt-0.5">$60.00</div>
+                </div>
+              </div>
+
+              <!-- Live Message Preview Box -->
+              <div class="rounded-2xl bg-saoko-dark/80 border border-white/10 p-4 text-xs sm:text-sm text-slate-200 font-mono whitespace-pre-line leading-relaxed" id="whatsapp-preview"></div>
+
+              <!-- Direct WhatsApp Link Button -->
+              <a
+                id="whatsapp-direct-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-6 w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-saoko-dark font-display font-black text-sm sm:text-base flex items-center justify-center gap-3 shadow-xl shadow-emerald-500/25 hover:brightness-110 active:scale-95 transition-all"
+              >
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span>Enviar Pedido por WhatsApp</span>
+              </a>
+
+              <!-- Secondary Action Buttons -->
+              <div class="grid grid-cols-2 gap-3 mt-3">
+                <button
+                  type="button"
+                  id="copy-link-btn"
+                  class="py-3 px-3 rounded-xl option-pill text-xs font-display font-bold text-slate-200 hover:text-saoko-gold flex items-center justify-center gap-1.5"
+                >
+                  <span>🔗 Copiar Enlace</span>
+                </button>
+                <button
+                  type="button"
+                  id="copy-text-btn"
+                  class="py-3 px-3 rounded-xl option-pill text-xs font-display font-bold text-slate-200 hover:text-saoko-tealBright flex items-center justify-center gap-1.5"
+                >
+                  <span>📋 Copiar Pedido</span>
+                </button>
+              </div>
+              <p id="copy-feedback" class="text-center text-xs text-saoko-tealBright font-semibold mt-2 h-4"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-white/10 bg-saoko-dark/90 backdrop-blur-xl py-10 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <div class="font-display font-black text-lg tracking-wider text-white">
+          SAOK<span class="text-saoko-tealBright">O</span> <span class="text-saoko-gold">IMPORT</span>
+        </div>
+        <p class="text-xs text-slate-400 mt-1">
+          Importación directa de ropa infantil (0 a 12 años) • San Diego, Carabobo — Envíos a toda Venezuela.
+        </p>
+      </div>
+      <div class="text-xs text-slate-400">
+        © 2026 SAOKO IMPORT. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- APPLICATION LOGIC + THREE.JS + GSAP SCROLL MOTION -->
+  <script>
+    // ==========================================
+    // 1. CONFIGURACIÓN DE WHATSAPP SAOKO IMPORT
+    // ==========================================
+    // Reemplaza este número por tu WhatsApp empresarial (formato internacional sin +)
+    const WHATSAPP_NUMBER = '584120000000';
+
+    const PROMOS = {
+      '3x20': {
+        label: '3 conjuntos por $20',
+        pieces: 3,
+        price: 20,
+        unitPrice: '6.67'
+      },
+      '10x60': {
+        label: '10 conjuntos por $60',
+        pieces: 10,
+        price: 60,
+        unitPrice: '6.00'
+      },
+      '20x110': {
+        label: '20 conjuntos por $110',
+        pieces: 20,
+        price: 110,
+        unitPrice: '5.50'
+      }
+    };
+
+    const orderState = {
+      promoKey: '10x60',
+      multiplier: 1,
+      gender: 'Mixta (Niño y Niña)',
+      ageRange: 'Surtido 0 a 12 años',
+      delivery: 'Entrega en C.C. Fin de Siglo',
+      shippingCity: '',
+      payment: 'Pago Móvil',
+      customerName: ''
+    };
+
+    // DOM Elements
+    const previewEl = document.getElementById('whatsapp-preview');
+    const directLinkEl = document.getElementById('whatsapp-direct-link');
+    const summaryPiecesEl = document.getElementById('summary-pieces');
+    const summaryTotalEl = document.getElementById('summary-total');
+    const qtyDisplayEl = document.getElementById('qty-display');
+    const shippingBoxEl = document.getElementById('shipping-details-box');
+    const shippingCityInput = document.getElementById('shipping-city');
+    const customerNameInput = document.getElementById('customer-name');
+    const copyFeedbackEl = document.getElementById('copy-feedback');
+
+    function updateOrderUI() {
+      const promo = PROMOS[orderState.promoKey];
+      const totalPieces = promo.pieces * orderState.multiplier;
+      const totalAmount = promo.price * orderState.multiplier;
+
+      qtyDisplayEl.textContent = orderState.multiplier;
+      summaryPiecesEl.textContent = `${totalPieces} uds`;
+      summaryTotalEl.textContent = `$${totalAmount.toFixed(2)}`;
+
+      let deliveryText = orderState.delivery;
+      if (orderState.delivery.includes('Envío Nacional') && orderState.shippingCity.trim() !== '') {
+        deliveryText += ` — Destino: ${orderState.shippingCity.trim()}`;
+      }
+
+      const clientLine = orderState.customerName.trim()
+        ? `👤 *Cliente:* ${orderState.customerName.trim()}
+`
+        : '';
+
+      const message =
+        `🛍️ *NUEVO PEDIDO - SAOKO IMPORT*
+` +
+        `────────────────────
+` +
+        clientLine +
+        `📦 *Promoción:* ${promo.label} (x${orderState.multiplier})
+` +
+        `👕 *Total prendas:* ${totalPieces} conjuntos ($${promo.unitPrice} c/u)
+` +
+        `🧒 *Surtido:* ${orderState.gender}
+` +
+        `📏 *Tallas:* ${orderState.ageRange}
+` +
+        `📍 *Entrega:* ${deliveryText}
+` +
+        `💳 *Modalidad de Pago:* ${orderState.payment}
+` +
+        `────────────────────
+` +
+        `💰 *TOTAL A PAGAR: $${totalAmount.toFixed(2)} USD*
+
+` +
+        `¡Hola SAOKO IMPORT! Quisiera confirmar disponibilidad para procesar este pedido.`;
+
+      previewEl.textContent = message;
+
+      const encodedText = encodeURIComponent(message);
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+      directLinkEl.href = waUrl;
+    }
+
+    // Pill Selection Helper
+    function bindOptionGroup(containerId, dataAttr, stateKey, callback) {
+      const container = document.getElementById(containerId);
+      const buttons = container.querySelectorAll('button');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          orderState[stateKey] = btn.getAttribute(dataAttr);
+          if (callback) callback(orderState[stateKey]);
+          updateOrderUI();
+        });
+      });
+    }
+
+    bindOptionGroup('promo-options', 'data-promo', 'promoKey');
+    bindOptionGroup('gender-options', 'data-gender', 'gender');
+    bindOptionGroup('age-options', 'data-age', 'ageRange');
+    bindOptionGroup('delivery-options', 'data-delivery', 'delivery', (val) => {
+      if (val.includes('Envío Nacional')) {
+        shippingBoxEl.classList.remove('hidden');
+      } else {
+        shippingBoxEl.classList.add('hidden');
+      }
+    });
+    bindOptionGroup('payment-options', 'data-payment', 'payment');
+
+    // Quantity Controls
+    document.getElementById('qty-minus').addEventListener('click', () => {
+      if (orderState.multiplier > 1) {
+        orderState.multiplier--;
+        updateOrderUI();
+      }
+    });
+
+    document.getElementById('qty-plus').addEventListener('click', () => {
+      if (orderState.multiplier < 25) {
+        orderState.multiplier++;
+        updateOrderUI();
+      }
+    });
+
+    shippingCityInput.addEventListener('input', (e) => {
+      orderState.shippingCity = e.target.value;
+      updateOrderUI();
+    });
+
+    customerNameInput.addEventListener('input', (e) => {
+      orderState.customerName = e.target.value;
+      updateOrderUI();
+    });
+
+    // Quick Select from Promo Cards
+    window.selectPromoAndScroll = function (promoKey) {
+      orderState.promoKey = promoKey;
+      const buttons = document.querySelectorAll('#promo-options button');
+      buttons.forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-promo') === promoKey);
+      });
+      updateOrderUI();
+      document.getElementById('generador').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    // Copy Link & Copy Text Handlers
+    function showCopyFeedback(text) {
+      copyFeedbackEl.textContent = text;
+      setTimeout(() => {
+        copyFeedbackEl.textContent = '';
+      }, 2600);
+    }
+
+    document.getElementById('copy-link-btn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(directLinkEl.href);
+        showCopyFeedback('✓ Enlace directo de WhatsApp copiado');
+      } catch {
+        showCopyFeedback('Enlace listo en el botón verde');
+      }
+    });
+
+    document.getElementById('copy-text-btn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(previewEl.textContent);
+        showCopyFeedback('✓ Resumen del pedido copiado');
+      } catch {
+        showCopyFeedback('No se pudo copiar automáticamente');
+      }
+    });
+
+    // Initialize Ticket
+    updateOrderUI();
+
+    // ==========================================
+    // 2. THREE.JS 3D SCENE (MOBILE OPTIMIZED)
+    // ==========================================
+    (function initThreeScene() {
+      const canvas = document.getElementById('webgl-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0, 8.5);
+
+      const mainGroup = new THREE.Group();
+      scene.add(mainGroup);
+
+      // Position globe subtly to the right on desktop, centered on mobile
+      const isMobile = window.innerWidth < 768;
+      mainGroup.position.set(isMobile ? 0 : 2.3, isMobile ? 0.6 : 0, 0);
+      mainGroup.scale.setScalar(isMobile ? 0.78 : 1);
+
+      // Geodesic Wireframe Globe
+      const sphereGeo = new THREE.IcosahedronGeometry(2.1, 2);
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: 0x38b2ac,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.22
+      });
+      const globeWire = new THREE.Mesh(sphereGeo, wireMat);
+      mainGroup.add(globeWire);
+
+      // Inner Core Sphere
+      const coreGeo = new THREE.SphereGeometry(1.85, 32, 32);
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: 0x12284b,
+        roughness: 0.35,
+        metalness: 0.7,
+        transparent: true,
+        opacity: 0.55
+      });
+      const globeCore = new THREE.Mesh(coreGeo, coreMat);
+      mainGroup.add(globeCore);
+
+      // Orbital Gold & Teal Rings (Inspired by SAOKO Logo)
+      const ringGeo1 = new THREE.TorusGeometry(2.75, 0.035, 16, 100);
+      const ringMatGold = new THREE.MeshStandardMaterial({
+        color: 0xd4af37,
+        metalness: 0.85,
+        roughness: 0.2
+      });
+      const orbit1 = new THREE.Mesh(ringGeo1, ringMatGold);
+      orbit1.rotation.x = Math.PI / 2.6;
+      orbit1.rotation.y = 0.35;
+      mainGroup.add(orbit1);
+
+      const ringGeo2 = new THREE.TorusGeometry(3.15, 0.025, 16, 100);
+      const ringMatTeal = new THREE.MeshStandardMaterial({
+        color: 0x38b2ac,
+        metalness: 0.6,
+        roughness: 0.25
+      });
+      const orbit2 = new THREE.Mesh(ringGeo2, ringMatTeal);
+      orbit2.rotation.x = -Math.PI / 3;
+      orbit2.rotation.y = -0.45;
+      mainGroup.add(orbit2);
+
+      // Ambient Trade Particles
+      const particleCount = isMobile ? 90 : 180;
+      const positions = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount * 3; i += 3) {
+        const radius = 3.2 + Math.random() * 3.5;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        positions[i] = radius * Math.sin(phi) * Math.cos(theta);
+        positions[i + 1] = radius * Math.sin(phi) * Math.sin(theta);
+        positions[i + 2] = radius * Math.cos(phi);
+      }
+      const particleGeo = new THREE.BufferGeometry();
+      particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const particleMat = new THREE.PointsMaterial({
+        color: 0xf3d778,
+        size: 0.045,
+        transparent: true,
+        opacity: 0.75
+      });
+      const particles = new THREE.Points(particleGeo, particleMat);
+      mainGroup.add(particles);
+
+      // Lighting
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+      scene.add(ambientLight);
+
+      const goldLight = new THREE.PointLight(0xd4af37, 2.4, 20);
+      goldLight.position.set(5, 4, 5);
+      scene.add(goldLight);
+
+      const tealLight = new THREE.PointLight(0x38b2ac, 2.0, 20);
+      tealLight.position.set(-5, -3, 4);
+      scene.add(tealLight);
+
+      // Pointer & Scroll Interpolation
+      let targetMouseX = 0;
+      let targetMouseY = 0;
+      let scrollProgress = 0;
+
+      window.addEventListener('pointermove', (e) => {
+        targetMouseX = (e.clientX / window.innerWidth - 0.5) * 0.7;
+        targetMouseY = (e.clientY / window.innerHeight - 0.5) * 0.7;
+      }, { passive: true });
+
+      window.addEventListener('scroll', () => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        scrollProgress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        const mobileNow = window.innerWidth < 768;
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        mainGroup.position.x = mobileNow ? 0 : 2.3;
+        mainGroup.scale.setScalar(mobileNow ? 0.78 : 1);
+      });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const elapsed = clock.getElapsedTime();
+
+        globeWire.rotation.y = elapsed * 0.14 + scrollProgress * Math.PI * 1.5;
+        globeCore.rotation.y = elapsed * 0.1;
+        orbit1.rotation.z = elapsed * 0.25;
+        orbit2.rotation.z = -elapsed * 0.18;
+        particles.rotation.y = -elapsed * 0.05;
+
+        // Smooth Scroll & Pointer Motion
+        mainGroup.rotation.x += ((targetMouseY + scrollProgress * 0.65) - mainGroup.rotation.x) * 0.05;
+        mainGroup.rotation.y += (targetMouseX - mainGroup.rotation.y) * 0.05;
+        mainGroup.position.y = (window.innerWidth < 768 ? 0.6 : 0) - scrollProgress * 1.2;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
+
+    // ==========================================
+    // 3. GSAP MOTION REVEALS
+    // ==========================================
+    if (typeof gsap !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.from('.hero-reveal', {
+        y: 32,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.15,
+        ease: 'power3.out'
+      });
+
+      gsap.utils.toArray('.scroll-section').forEach((section) => {
+        gsap.from(section, {
+          y: 36,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 84%',
+            once: true
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>
